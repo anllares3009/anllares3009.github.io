@@ -74,12 +74,12 @@ Se filtran todos los laseres y se guardan su ángulo, si chocaron o no, y en cas
 El programa es capaz de mapear las habitaciones enteras pero debido a la condicion aleatoria de giro y otros factores el tiempo de mapeo puede variar bastante (en el caso del mapa pequeño he visto variaciones de 6 minutos, habiéndolo mapeado en 2 y 8 minutos), esto se habría arreglado con un algorimo de navegación orientado a la busqueda de fronteras inexploradas (pixeles en gris o desconocidos), algoritmo que intente implementar pero debido al tiempo que me quedaba me vi obligado a cambiar de enfoque y usar el algoritmo de navegación explicado en el apartado anterior.<br>
 Aquí se puede ver el mapeo en el mapa pequeño con ruido bajo:<br>
 <img width="1015" height="308" alt="Captura desde 2026-12-03 12-07-13" src="https://github.com/user-attachments/assets/97532373-e161-4ca7-9a3a-000cfcb5d61b" /> <br>
-[VIDEO_Small_Low](RECURSOS/Practica_5/VIDEO_Small_Low)<br>
+[VIDEO_Small_Low](RECURSOS/Practica_5/VIDEO_Small_Low.mp4)<br>
 Aquí se puede ver el mapeo en el mapa pequeño con ruido medio:<br>
 <img width="1352" height="437" alt="Captura desde 2026-12-03 19-15-32" src="https://github.com/user-attachments/assets/389129d2-b369-4a57-a782-0f20bcf088dc" /> <br>
-[VIDEO_Small_Mid](RECURSOS/Practica_5/VIDEO_Small_Mid)<br>
+[VIDEO_Small_Mid](RECURSOS/Practica_5/VIDEO_Small_Mid.mp4)<br>
 Aquí se puede ver el mapeo en el mapa pequeño con ruido alto:<br>
 <img width="1356" height="443" alt="Captura desde 2026-12-03 19-19-20" src="https://github.com/user-attachments/assets/9bc81f00-7cc0-46ec-9009-f5f2771adb18" /> <br>
-[VIDEO_Small_High](RECURSOS/Practica_5/VIDEO_Small_High)<br>
+[VIDEO_Small_High](RECURSOS/Practica_5/VIDEO_Small_High.mp4)<br>
 Aquí se puede ver el mapeo en el mapa grande con ruido bajo:<br>
-[VIDEO_Big_Low](RECURSOS/Practica_5/VIDEO_Big_Low)<br>
+[VIDEO_Big_Low](RECURSOS/Practica_5/VIDEO_Big_Low.mp4)<br>
