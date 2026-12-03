@@ -56,3 +56,30 @@ Se carga el mapa y se convierte en un mapa de obstáculos (celdas con valor meno
 
 El taxi llega al destino siguiendo la ruta calculada sin chocar con las paredes. Un problema que me encontré al principio es que WebGUI.worldToGrid devuelve las coordenadas como (columna, fila), al revés de como se indexa el mapa en numpy, por lo que hay que intercambiarlas, y si no la ruta atravesaba paredes. Otro problema fue que el camino más corto iba pegado a los bordes de la carretera y el taxi chocaba en las curvas, y lo solucioné con la penalización según la distancia a la pared. Aquí se puede ver un vídeo del funcionamiento: <br>
 [VIDEO_GlobalNavigation](RECURSOS/Practica_4/global.mp4)<br>
+
+## Práctica 3: ObstacleAvoidance <br>
+
+Programa un robot equipado con sensor laser y con autolocalización (HAL.getOdom) para que se construya un mapa de ocupación probabilístico, en forma de rejilla, de la nave industrial en la que ese encuentra. 
+
+Para ello hay que (a) programar un algoritmo de exploración (visitando zonas no exploradas) que haga navegar al robot deambulando por el entorno para cubrir su totalidad y (b) programar el algoritmo de construcción del gridmap probabilístico. La construcción del mapa incluirá el modelo probabilístico sensorial y la combinación de evidencias siguiendo la regla de Bayes. El sensor láser apenas se abre angularmente, de modo que la geometría axial es buena aproximación. Incorpora también mecanismos de saturación vistos en clase para que la inercia probabilística no sea excesiva.
+
+Una prueba interesante en este ejercicio es que utilices tu técnica de construcción del mapa sobre HAL.getOdom2 y HAL.getOdom3, que tienen mayor ruido, y observes cómo se deteriora el mapa generado. Esta prueba ilustra muy bien la sensibilidad que tiene la calidad del mapa con la precisión de la localización disponible.
+
+### Solución Propuesta
+
+Se filtran todos los laseres y se guardan su ángulo, si chocaron o no, y en caso de haberlo hecho la distancia a la que lo hicieron, sino la distancia máxima del rayo. Después con los rayos guardados se pintan en blanco todos los pixeles libres que ha encontrado el rayo y en negro los ocupados por objetos, todo esto haciendo uso de un mapa de probabilidades logarítmicas. La navegación es una FSM simple que que avanza siempre que no tenga delante y luego gira en función de si tiene más espacio libre a la izquierda o a la derecha. Lo único que cada un tiempo X de avance hacia delante se giran 90º hacia la izquierda o derecha siguiendo los criterios anteriores salvo que no haya nada cerca del robot en cuyo caso gira aleatoriamente.
+
+### Resultado
+
+El programa es capaz de mapear las habitaciones enteras pero debido a la condicion aleatoria de giro y otros factores el tiempo de mapeo puede variar bastante (en el caso del mapa pequeño he visto variaciones de 6 minutos, habiéndolo mapeado en 2 y 8 minutos), esto se habría arreglado con un algorimo de navegación orientado a la busqueda de fronteras inexploradas (pixeles en gris o desconocidos), algoritmo que intente implementar pero debido al tiempo que me quedaba me vi obligado a cambiar de enfoque y usar el algoritmo de navegación explicado en el apartado anterior.<br>
+Aquí se puede ver el mapeo en el mapa pequeño con ruido bajo:<br>
+<img width="1015" height="308" alt="Captura desde 2026-12-03 12-07-13" src="https://github.com/user-attachments/assets/97532373-e161-4ca7-9a3a-000cfcb5d61b" /> <br>
+[VIDEO_Small_Low](RECURSOS/Practica_5/VIDEO_Small_Low)<br>
+Aquí se puede ver el mapeo en el mapa pequeño con ruido medio:<br>
+<img width="1352" height="437" alt="Captura desde 2026-12-03 19-15-32" src="https://github.com/user-attachments/assets/389129d2-b369-4a57-a782-0f20bcf088dc" /> <br>
+[VIDEO_Small_Mid](RECURSOS/Practica_5/VIDEO_Small_Mid)<br>
+Aquí se puede ver el mapeo en el mapa pequeño con ruido alto:<br>
+<img width="1356" height="443" alt="Captura desde 2026-12-03 19-19-20" src="https://github.com/user-attachments/assets/9bc81f00-7cc0-46ec-9009-f5f2771adb18" /> <br>
+[VIDEO_Small_High](RECURSOS/Practica_5/VIDEO_Small_High)<br>
+Aquí se puede ver el mapeo en el mapa grande con ruido bajo:<br>
+[VIDEO_Big_Low](RECURSOS/Practica_5/VIDEO_Big_Low)<br>
